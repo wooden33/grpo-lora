@@ -97,7 +97,7 @@ def main(script_args, training_args, model_args):
     if "messages" in dataset.column_names:
         dataset = dataset.remove_columns("messages")
     
-    dataset = dataset.map(apply_chat_template, fn_kwargs={"tokenizer": tokenizer})
+    dataset = dataset.map(apply_chat_template, fn_kwargs={"tokenizer": tokenizer, "add_generation_prompt": False})
     llm = LLM(
         model=model_args.model_name_or_path,
         revision=model_args.model_revision,
@@ -133,7 +133,6 @@ def main(script_args, training_args, model_args):
                 repeated_prompts.append(prompt)
                 reward_completions.append(message)
             grouped_completions.append(group)
-        
         def repeat_each_element_k_times(list_to_repeat: list, k: int) -> list:
             return [element for item in list_to_repeat for element in [item] * k]
         
